@@ -26,7 +26,7 @@ export function SlideConfirm({
   const [held, setHeld] = useState(false);
   const [hot, setHot] = useState(false);
   const track = useRef<HTMLDivElement | null>(null);
-  const grip = useRef<{ id: number; grab: number | null } | null>(null);
+  const grip = useRef<{ id: number; grab: number } | null>(null);
   const alive = useRef(true);
   const moved = useRef(false);
   const busy = useRef(false);
@@ -49,6 +49,15 @@ export function SlideConfirm({
   const loose = useRef<(() => void) | null>(null);
   const live = useRef<{ move: (e: PointerEvent) => void; up: (e: PointerEvent) => void }>({ move: () => {}, up: () => {} });
   useEffect(() => () => { alive.current = false; loose.current?.(); }, []);
+
+  // iOS can still claim a moving finger for page scroll despite touch-action; a non-passive touchmove keeps it on the handle
+  useEffect(() => {
+    const el = track.current;
+    if (!el) return;
+    const hold = (e: TouchEvent) => { if (grip.current) e.preventDefault(); };
+    el.addEventListener("touchmove", hold, { passive: false });
+    return () => el.removeEventListener("touchmove", hold);
+  }, []);
 
   const watch = () => {
     loose.current?.();
@@ -108,7 +117,8 @@ export function SlideConfirm({
   const down = (e: React.PointerEvent) => {
     if (done) return;
     e.stopPropagation();
-    grip.current = { id: e.pointerId, grab: null };
+    // the offset is taken at the press: a finger's first pointermove can arrive after the touch slop, and those pixels would be lost
+    grip.current = { id: e.pointerId, grab: local(e.clientX) - x.get() };
     moved.current = false;
     setHeld(true);
     playTick();
@@ -119,7 +129,6 @@ export function SlideConfirm({
     const g = grip.current;
     if (!g || g.id !== e.pointerId) return;
     const at = local(e.clientX);
-    if (g.grab === null) { g.grab = at - x.get(); return; }
     x.set(clamp(at - g.grab, 0, TRAVEL));
     if (x.get() > 3) moved.current = true;
   };
@@ -130,7 +139,8 @@ export function SlideConfirm({
     setHeld(false);
     // the click that follows this pointerup must not commit a drag that fell short
     setTimeout(() => { moved.current = false; }, 0);
-    if (x.get() >= TRAVEL) void finish();
+    // within half a handle of the end counts: a thumb covers the handle and lifts a few pixels early
+    if (x.get() >= TRAVEL - GRIP / 2) { x.set(TRAVEL); void finish(); }
     else { if (x.get() > 2) playHush(); animate(x, 0, home); }
   };
   live.current = { move, up };
