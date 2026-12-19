@@ -1,0 +1,8 @@
+/* Bencho "Slot text" (Pro licence). Inherits the headline's font and colour. */
+.slx { display: inline-grid; justify-items: start; vertical-align: top; -webkit-user-select: none; user-select: none; }
+.slx-text { display: inline-flex; white-space: pre; width: 0; overflow: visible; }
+.slx-text, .slx-room { grid-area: 1 / 1; }
+.slx-room { visibility: hidden; white-space: pre; line-height: var(--slx-lh, 1.1); }
+.slx-slot { position: relative; display: inline-flex; flex: none; justify-content: center; line-height: var(--slx-lh, 1.1); overflow-x: visible; overflow-y: clip; }
+.slx-sizer { visibility: hidden; white-space: pre; }
+.slx-face { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; white-space: pre; will-change: transform; }

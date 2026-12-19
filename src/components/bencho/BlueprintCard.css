@@ -1,0 +1,85 @@
+/* Bencho "Blueprint loader" (Pro licence), as the itrel contact card.
+   data-beat drives it: rest → plan → reveal → done. "done" is also the SSR
+   state, so the card is readable without JS. Colours come from the page tokens,
+   so it follows the light and dark themes. */
+.bpl {
+  position: relative;
+  width: min(340px, 100%);
+  margin: 0 auto 48px;
+  text-align: left;
+  font-family: var(--font-ui);
+  color: var(--ink);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  --bpl-dot: color-mix(in srgb, var(--ink) 14%, transparent);
+  --bpl-line: color-mix(in srgb, var(--ink) 34%, var(--bg));
+  --bpl-guide: color-mix(in srgb, var(--ink) 18%, var(--bg));
+  --bpl-bar: color-mix(in srgb, var(--ink) 12%, transparent);
+  --bpl-ink: color-mix(in srgb, var(--ink) 55%, var(--bg));
+  --bpl-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bpl-plan { position: absolute; left: 0; top: 0; z-index: 1; overflow: visible; pointer-events: none; }
+.bpl-dot { fill: var(--bpl-dot); }
+.bpl-grid, .bpl-frame, .bpl-rule, .bpl-box { opacity: 0; }
+.bpl-frame rect { fill: none; stroke: var(--bpl-line); stroke-width: 1; stroke-dasharray: 2 4; }
+.bpl-guide { stroke: var(--bpl-guide); stroke-width: 1; stroke-dasharray: 2 4; }
+.bpl-label { fill: var(--bpl-ink); font: 500 11px var(--font-mono); font-variant-numeric: tabular-nums; }
+.bpl-rule > rect:first-child { fill: var(--bpl-bar); }
+.bpl-caret { fill: var(--acc); opacity: 0; }
+.bpl-box > rect:first-child { fill: none; stroke: var(--bpl-line); stroke-width: 1; stroke-dasharray: 3 3; }
+
+/* the plan draws */
+.bpl[data-beat="plan"] :is(.bpl-grid, .bpl-frame) { opacity: 1; transition: opacity 220ms ease; }
+.bpl[data-beat="plan"] .bpl-frame { transition-delay: 80ms; }
+.bpl-rule { clip-path: inset(-4px 100% -4px -4px); }
+.bpl[data-beat="plan"] .bpl-rule {
+  opacity: 1; clip-path: inset(-4px -4px -4px -4px);
+  transition: clip-path 420ms var(--bpl-out), opacity 160ms; transition-delay: var(--d);
+}
+.bpl[data-beat="plan"] .bpl-caret { opacity: 1; transition: opacity 160ms ease; transition-delay: calc(var(--d) + 360ms); }
+.bpl[data-beat="plan"] .bpl-box { opacity: 1; transition: opacity 220ms ease; transition-delay: var(--d); }
+
+/* the card wipes in; the plan fades and softens away under it */
+.bpl[data-beat="reveal"] :is(.bpl-grid, .bpl-frame, .bpl-rule, .bpl-box, .bpl-caret) { opacity: 1; }
+.bpl[data-beat="reveal"] .bpl-rule { clip-path: inset(-4px -4px -4px -4px); }
+.bpl[data-beat="reveal"] .bpl-plan { opacity: 0; filter: blur(2px); transition: opacity 600ms ease 160ms, filter 600ms ease 160ms; }
+
+.bpl-card {
+  position: relative; box-sizing: border-box; padding: 20px; border-radius: 20px;
+  background: var(--raise); box-shadow: 0 0 0 1px var(--line);
+}
+/* the wipe mask exists only while drawing, so the finished card is never faded */
+.bpl:not([data-beat="done"]) .bpl-card {
+  -webkit-mask: linear-gradient(to bottom, var(--ink) 33.4%, transparent 66.6%) 0 0 / 100% 300% no-repeat;
+  mask: linear-gradient(to bottom, var(--ink) 33.4%, transparent 66.6%) 0 0 / 100% 300% no-repeat;
+}
+.bpl:is([data-beat="rest"], [data-beat="plan"]) .bpl-card { opacity: 0; -webkit-mask-position: 0 100%; mask-position: 0 100%; }
+.bpl[data-beat="reveal"] .bpl-card {
+  transition: mask-position 600ms ease, -webkit-mask-position 600ms ease, opacity 600ms ease;
+}
+
+/* the card */
+.bpl-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.bpl-face img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+.bpl-face {
+  flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%;
+  background: var(--sunk); box-shadow: inset 0 0 0 1px var(--line);
+  font: 600 18px/1 var(--font-ui); letter-spacing: -0.02em;
+}
+.bpl-status {
+  display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: 999px;
+  border: 1px solid var(--line); font-size: 13px; font-weight: 500; color: var(--mut);
+}
+.bpl-status i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 22%, transparent); }
+.bpl-who { display: flex; flex-direction: column; margin-top: 14px; }
+.bpl-who b { font-size: 16px; font-weight: 600; line-height: 22px; letter-spacing: -0.01em; }
+.bpl-who span { font-size: 13px; line-height: 18px; color: var(--mut); }
+.bpl-bio { margin: 12px 0 0; font-size: 14px; line-height: 20px; color: color-mix(in srgb, var(--ink) 78%, var(--raise)); }
+.bpl-counts { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 12px; font-size: 13px; line-height: 18px; color: var(--mut); }
+.bpl-counts b { font: 500 13px/18px var(--font-mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+.bpl-place { margin: 12px 0 0; font-size: 13px; line-height: 18px; color: var(--mut); }
+
+@media (prefers-reduced-motion: reduce) {
+  .bpl * { transition-duration: 160ms !important; }
+}
