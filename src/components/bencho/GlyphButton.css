@@ -1,0 +1,30 @@
+/* Bencho "Glyph button" (Pro licence), in the itrel orange */
+.gly {
+  --gly-bg: var(--acc);
+  --gly-fg: var(--on-acc);
+  --gly-out: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative; display: inline-grid; place-items: center;
+  -webkit-tap-highlight-color: transparent;
+}
+.gly-btn {
+  position: relative; display: grid; place-items: center; max-width: 100%;
+  border-radius: 999px; overflow: hidden; background: var(--gly-bg); color: var(--gly-fg);
+  text-decoration: none; transition: scale 260ms var(--gly-out), background-color 160ms ease; z-index: 1;
+}
+.gly-btn:hover { background: var(--acc-hi); }
+.gly-btn:active { scale: 0.97; }
+.gly-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.gly-field { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.gly-label { position: relative; font-family: var(--font-ui); font-size: 19px; font-weight: 600; letter-spacing: -0.01em; white-space: pre; }
+.gly-glow {
+  position: absolute; left: 50%; top: 100%; width: 70%; height: 16px; translate: -50% -8px;
+  opacity: 0; scale: 0.7 1; filter: blur(9px); pointer-events: none;
+  transition: opacity 420ms ease, scale 600ms var(--gly-out);
+}
+.gly-glow i { position: absolute; top: 0; height: 100%; width: 46%; border-radius: 50%; }
+.gly-glow i:nth-child(1) { left: 0; background: #ff6a3d; animation: gly-a 5.2s ease-in-out infinite; }
+.gly-glow i:nth-child(2) { left: 27%; background: #ffc861; animation: gly-a 6.6s ease-in-out infinite reverse; }
+.gly-glow i:nth-child(3) { right: 0; background: #ff9e7a; animation: gly-a 4.8s ease-in-out infinite; }
+.gly:has(.gly-btn[data-over]) .gly-glow { opacity: 0.55; scale: 1 1; }
+@media (prefers-reduced-motion: reduce) { .gly-glow i { animation: none; } }
+@keyframes gly-a { 0%, 100% { translate: 0 0; } 50% { translate: 14% 0; } }

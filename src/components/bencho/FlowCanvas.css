@@ -1,0 +1,76 @@
+/* Bencho "Flow canvas" (Pro licence), restyled for the itrel graphite world */
+.fcv-frame { position: relative; width: 100%; max-width: 740px; aspect-ratio: 740 / 340; }
+.fcv {
+  --fcv-ink: var(--ink);
+  --fcv-slab: var(--raise);
+  --fcv-mute: var(--mut);
+  --fcv-out: cubic-bezier(.22, 1, .36, 1);
+  --fcv-pop: cubic-bezier(.22, 1, .36, 1);
+  position: absolute; left: 0; top: 0; width: 740px; height: 340px; transform-origin: 0 0;
+  font-family: var(--font-ui); color: var(--fcv-ink); user-select: none; -webkit-user-select: none;
+}
+.fcv-head { height: 52px; display: flex; align-items: flex-start; justify-content: space-between; }
+.fcv-name { display: flex; flex-direction: column; gap: 2px; }
+.fcv-name b { font-size: 15px; line-height: 20px; font-weight: 600; }
+.fcv-name span { font: 400 13px/18px var(--font-mono); color: var(--fcv-mute); }
+.fcv-run {
+  height: 36px; padding: 0 16px 0 14px; border: 0; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+  background: var(--ink); color: var(--bg); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+  transition: scale 160ms var(--fcv-out);
+}
+.fcv-run:active { scale: 0.96; }
+.fcv-run[data-busy] { cursor: default; }
+.fcv-run:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.fcv-run-mark { width: 14px; height: 14px; display: grid; place-items: center; animation: fcv-in 260ms var(--fcv-out) both; }
+.fcv-run-mark svg { width: 14px; height: 14px; }
+.fcv-run-word { animation: fcv-in 260ms var(--fcv-out) 40ms both; }
+.fcv-run .fcv-spin { --fcv-spin-c: var(--bg); }
+.fcv-canvas { position: relative; width: 740px; height: 288px; }
+.fcv-wires { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.fcv-wire { fill: none; stroke: color-mix(in srgb, var(--fcv-ink) 22%, transparent); stroke-width: 1.5; }
+.fcv-ink { fill: none; stroke: var(--acc); stroke-width: 2; stroke-dasharray: 1; stroke-linecap: round; }
+.fcv-bead { fill: var(--acc); }
+.fcv-node { position: absolute; left: 0; top: 0; width: 176px; cursor: grab; touch-action: none; }
+.fcv[data-held], .fcv[data-held] .fcv-node { cursor: grabbing; }
+.fcv-node-in {
+  position: relative; padding: 6px; border-radius: 16px; background: var(--fcv-slab);
+  box-shadow: 0 0 0 1px var(--line);
+  transition: scale 220ms var(--fcv-pop), box-shadow 160ms ease, background-color 160ms ease;
+}
+.fcv-node[data-held] .fcv-node-in { scale: 1.02; background: var(--sunk); box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 30%, transparent), var(--shadow-lift); }
+.fcv-node[data-state="run"] .fcv-node-in, .fcv-node[data-state="done"] .fcv-node-in { box-shadow: 0 0 0 1px color-mix(in srgb, var(--acc) 55%, transparent); }
+.fcv-top { height: 34px; padding: 0 6px; display: flex; align-items: center; gap: 8px; }
+.fcv-top b { flex: 1; min-width: 0; font-size: 14px; line-height: 18px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fcv-icon { width: 16px; height: 16px; display: grid; place-items: center; color: var(--mut); }
+.fcv-icon svg { width: 16px; height: 16px; stroke-width: 2; }
+.fcv-status { width: 16px; height: 16px; display: grid; place-items: center; }
+.fcv-dot { width: 6px; height: 6px; border-radius: 50%; background: color-mix(in srgb, var(--fcv-ink) 25%, var(--fcv-slab)); }
+.fcv-tick { width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center; background: var(--ok); color: var(--bg); animation: fcv-pop 320ms var(--fcv-pop) both; }
+.fcv-tick svg { width: 10px; height: 10px; }
+.fcv-spin {
+  --fcv-spin-c: var(--acc);
+  width: 12px; height: 12px; border-radius: 50%;
+  border: 1.75px solid color-mix(in srgb, var(--fcv-spin-c) 25%, transparent); border-top-color: var(--fcv-spin-c);
+  animation: fcv-spin 700ms linear infinite;
+}
+.fcv-well { padding: 6px 10px; border-radius: 10px; background: var(--sunk); }
+.fcv-row { height: 22px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.fcv-row span { color: var(--fcv-mute); }
+.fcv-row em { font-style: normal; white-space: nowrap; }
+.fcv-port {
+  position: absolute; top: 19px; width: 8px; height: 8px; border-radius: 50%; z-index: 1;
+  background: var(--fcv-slab); box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--fcv-ink) 30%, transparent);
+  transition: background-color 160ms ease, box-shadow 160ms ease;
+}
+.fcv-port[data-side="in"] { left: -4px; }
+.fcv-port[data-side="out"] { right: -4px; }
+.fcv-node[data-id="call"] .fcv-port[data-side="in"], .fcv-node[data-id="build"] .fcv-port[data-side="out"], .fcv-node[data-id="run"] .fcv-port[data-side="out"] { display: none; }
+.fcv-port[data-lit] { background: var(--acc); box-shadow: 0 0 0 1.5px var(--acc); }
+@media (prefers-reduced-motion: reduce) {
+  .fcv-run-mark, .fcv-run-word, .fcv-tick { animation: none; }
+  .fcv-spin { animation-duration: 1400ms; }
+}
+@keyframes fcv-spin { to { rotate: 360deg; } }
+@keyframes fcv-pop { from { scale: 0.4; opacity: 0; } to { scale: 1; opacity: 1; } }
+@keyframes fcv-in { from { opacity: 0; translate: 0 4px; filter: blur(3px); } to { opacity: 1; translate: 0 0; filter: blur(0); } }

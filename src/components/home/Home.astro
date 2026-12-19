@@ -1,0 +1,350 @@
+---
+import { copy, releases, clients, sites, certs, repos, EMAIL, LINKEDIN, GITHUB, type Lang } from "../../i18n/home";
+import { AgentRun } from "../bencho/AgentRun";
+import { SlotText } from "../bencho/SlotText";
+import { FlowCanvas } from "../bencho/FlowCanvas";
+import { GlyphButton } from "../bencho/GlyphButton";
+import { BlueprintCard } from "../bencho/BlueprintCard";
+import "../bencho/AgentRun.css";
+import "../bencho/SlotText.css";
+import "../bencho/FlowCanvas.css";
+import "../bencho/GlyphButton.css";
+import "../bencho/BlueprintCard.css";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = copy[lang];
+const mail = `mailto:${EMAIL}?subject=${encodeURIComponent(c.contact.subject)}`;
+// current roles always stay out of the folded "older" list
+const cut = Math.max(5, releases.findLastIndex((r) => r.current) + 1);
+const recent = releases.slice(0, cut);
+const older = releases.slice(cut);
+const EN_ORG: Record<string, string> = { "iA Groupe financier": "iA Financial Group", "Transports Québec": "Québec Ministry of Transport" };
+const orgName = (o: string) => (lang === "en" && EN_ORG[o]) || o;
+const orgHref = (o: string) => (o === "itrel" ? (lang === "en" ? "/en/" : "/") : sites[o]);
+const year = 2026;
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{c.meta.title}</title>
+<meta name="description" content={c.meta.description}>
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0E0F12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F6F6F7" media="(prefers-color-scheme: light)">
+<meta property="og:title" content={c.meta.title}>
+<meta property="og:description" content={c.meta.description}>
+<link rel="alternate" hreflang="fr" href="https://itrel.ca/">
+<link rel="alternate" hreflang="en" href="https://itrel.ca/en/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230E0F12'/%3E%3Ccircle cx='50' cy='26' r='13' fill='%23FF5A1F'/%3E%3Crect x='39' y='49' width='22' height='33' fill='%23F4F4F5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<script is:inline>document.documentElement.classList.add("js")</script>
+<style is:global>
+:root{
+  --bg:#0E0F12;--raise:#15171B;--sunk:#1B1D22;--line:#26282E;
+  --ink:#F4F4F5;--mut:#9A9CA6;--acc:#FF5A1F;--acc-hi:#FF7442;--on-acc:#140802;--ok:#22C55E;--del:#F87171;
+  --ink-hi:#FFFFFF;
+  --shadow-lg:0 32px 64px -32px rgba(0,0,0,.7),0 2px 6px rgba(0,0,0,.3);
+  --shadow-lift:0 16px 32px -16px rgba(0,0,0,.8);
+  --font-ui:"Geist",system-ui,sans-serif;--font-mono:"Geist Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --pad:clamp(20px,5vw,64px);
+  color-scheme:dark;
+}
+/* light theme follows the device setting; orange deepens and takes white text to keep contrast on paper */
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#F6F6F7;--raise:#FFFFFF;--sunk:#EEEEF0;--line:#E0E0E5;
+    --ink:#0E0F12;--mut:#5B5D68;--acc:#E8490E;--acc-hi:#D23F08;--on-acc:#FFFFFF;--ok:#15803D;--del:#DC2626;
+    --ink-hi:#26282E;
+    --shadow-lg:0 24px 48px -24px rgba(14,15,18,.18),0 1px 3px rgba(14,15,18,.08);
+    --shadow-lift:0 16px 32px -16px rgba(14,15,18,.22);
+    color-scheme:light;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--font-ui);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:color-mix(in srgb,var(--acc) 45%,transparent);color:var(--ink)}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+h1,h2,h3,p,ul,ol{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.mark{display:inline-block;font:700 26px/1 var(--font-ui);letter-spacing:-.04em;text-decoration:none}
+/* dotless i + orange tittle placed on Geist Bold's own dot (baseline sits .855em down a 1em box) */
+.mark-i{position:relative;display:inline-block}
+.mark-i::after{content:"";position:absolute;left:.0625em;top:.11em;width:.16em;height:.16em;border-radius:50%;background:var(--acc)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.links{display:flex;align-items:center;gap:28px}
+.links a.l{font-size:15px;color:var(--mut);text-decoration:none;transition:color .16s ease}
+.links a.l:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.lang a{font:500 13px/1 var(--font-mono);padding:9px 10px;color:var(--mut);text-decoration:none}
+.lang a[aria-current="page"]{background:var(--ink);color:var(--bg)}
+.pill-cta{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:600;text-decoration:none;transition:background-color .16s ease}
+.pill-cta:hover{background:var(--ink-hi)}
+
+/* hero */
+.hero{padding:clamp(40px,7vh,88px) 0 0;text-align:center}
+.h1{font:700 clamp(44px,6.6vw,92px)/1 var(--font-ui);letter-spacing:-.04em;display:flex;flex-direction:column;align-items:center;--slx-lh:1.08}
+.h1 .roll{color:var(--acc)}
+.h1 .roll .slx{justify-items:center}
+.h1 .roll .slx-text{width:auto}
+.lede{max-width:52ch;margin:24px auto 0;color:var(--mut);font-size:clamp(17px,1.5vw,20px);line-height:1.5;text-wrap:balance}
+.hero-links{margin-top:20px;font-size:15px}
+.hero-links a{color:var(--mut);text-decoration:underline;text-decoration-color:var(--line)}
+.hero-links a:hover{color:var(--ink);text-decoration-color:var(--ink)}
+.stage{max-width:1120px;margin:40px auto 0;text-align:left}
+
+/* clients */
+.clients{display:flex;align-items:center;justify-content:center;gap:12px 40px;flex-wrap:wrap;padding:64px 0 0}
+.clients p{font-size:14px;color:var(--mut)}
+.clients ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 32px}
+.clients li{font:600 19px/1.2 var(--font-ui);letter-spacing:-.02em;color:color-mix(in srgb,var(--ink) 78%,transparent)}
+
+/* sections */
+.sec{padding:clamp(96px,12vw,152px) 0 0}
+.h2{font:700 clamp(32px,4.2vw,54px)/1.04 var(--font-ui);letter-spacing:-.04em;text-wrap:balance}
+.sub{color:var(--mut);font-size:18px;line-height:1.55;margin-top:16px;max-width:44ch}
+
+/* services */
+.svc{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px 72px;align-items:start}
+.svc-head{position:sticky;top:108px}
+.svc-list{list-style:none;padding:0;border-top:1px solid var(--line)}
+.svc-list li{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:28px 0;border-bottom:1px solid var(--line)}
+.svc-list h3{font:600 23px/1.2 var(--font-ui);letter-spacing:-.02em}
+.svc-list p{color:var(--mut);max-width:56ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin-top:4px}
+.chips li{all:unset;font-size:13px;line-height:1;padding:7px 10px;border:1px solid var(--line);border-radius:8px;color:color-mix(in srgb,var(--ink) 82%,transparent);background:var(--raise)}
+
+/* method */
+.method{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:48px 64px;align-items:center}
+.flow-card{background:var(--sunk);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;justify-content:center;overflow:hidden}
+.steps{list-style:none;padding:0;margin-top:32px;display:none;counter-reset:s}
+.steps li{display:grid;grid-template-columns:32px 1fr;gap:4px 14px;padding:14px 0;border-top:1px solid var(--line)}
+.on-narrow{display:none}
+@media (max-width:720px){.on-wide{display:none}.on-narrow{display:inline}}
+.steps li::before{counter-increment:s;content:counter(s);grid-row:span 2;font:500 14px/28px var(--font-mono);color:var(--mut)}
+.steps b{font-weight:600}
+.steps span{color:var(--mut);font-size:15px}
+
+/* changelog */
+.log-list{list-style:none;padding:0;margin-top:56px;border-top:1px solid var(--line)}
+.rel{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.3fr);gap:16px 40px;padding:32px 0;border-bottom:1px solid var(--line)}
+.ver{display:flex;flex-direction:column;align-items:flex-start;gap:10px;font:500 15px/1 var(--font-mono);color:var(--mut);font-variant-numeric:tabular-nums}
+.now{font:600 12px/1 var(--font-ui);color:var(--ink);background:var(--raise);border:1px solid var(--line);border-radius:999px;padding:4px 8px}
+.rel h3{font:600 22px/1.2 var(--font-ui);letter-spacing:-.02em}
+.co{color:inherit;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;text-decoration-thickness:1px;transition:color .2s var(--ease),text-decoration-color .2s var(--ease)}
+.co:hover{color:var(--ink);text-decoration-color:var(--mut)}
+.co:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+.rel .role{color:var(--mut);margin-top:6px}
+.rel .role em{font-style:normal;font:500 12px/1 var(--font-mono);border:1px solid var(--line);border-radius:6px;padding:4px 6px;margin-left:8px;vertical-align:2px}
+.notes{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
+.notes li{position:relative;padding-left:24px}
+.notes li::before{content:"+";position:absolute;left:2px;top:0;font:500 15px/1.55 var(--font-mono);color:var(--ok)}
+.rel .chips{margin-top:14px}
+details.older summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:24px 0;color:var(--mut);font-size:16px;border-bottom:1px solid var(--line)}
+details.older summary::-webkit-details-marker{display:none}
+details.older summary:hover{color:var(--ink)}
+details.older summary svg{transition:transform .3s var(--ease)}
+details.older[open] summary svg{transform:rotate(90deg)}
+
+/* proof */
+.proof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 72px}
+.proof h3{font:600 15px/1 var(--font-ui);color:var(--mut);margin-bottom:16px}
+.linkset{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.linkset a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:12px;text-decoration:none;font-size:15px;transition:border-color .16s ease,background-color .16s ease}
+.linkset a:hover{border-color:color-mix(in srgb,var(--ink) 40%,transparent);background:var(--raise)}
+.linkset svg{width:14px;height:14px;color:var(--mut)}
+
+/* contact */
+.contact{padding:clamp(120px,14vw,184px) 0 clamp(96px,10vw,140px);text-align:center}
+.contact .h2{font-size:clamp(40px,6.4vw,88px)}
+.contact .sub{margin:20px auto 40px;text-align:center}
+.contact-alt{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-top:28px;font-size:15px;color:var(--mut)}
+.contact-alt a{color:var(--ink)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:24px;padding-bottom:32px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+
+@media (max-width:960px){
+  .links a.l{display:none}
+  .svc,.method{grid-template-columns:1fr}
+  .svc-head{position:static}
+  .rel{grid-template-columns:1fr;gap:12px}
+  .ver{flex-direction:row;align-items:center}
+}
+@media (max-width:720px){
+  .flow-card{display:none}
+  .steps{display:block}
+  .proof{grid-template-columns:1fr}
+  .stage{margin-top:36px}
+}
+@media (max-width:420px){.pill-cta{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="mark" href={lang === "fr" ? "/" : "/en/"} aria-label="itrel">
+      <span class="mark-i">ı</span>trel
+    </a>
+    <nav class="links" aria-label="Principal">
+      <a class="l" href="#services">{c.nav.services}</a>
+      <a class="l" href="#methode">{c.nav.method}</a>
+      <a class="l" href="#changelog">{c.nav.changelog}</a>
+      <div class="lang" role="group" aria-label={c.nav.langLabel}>
+        <a href="/" hreflang="fr" lang="fr" aria-current={lang === "fr" ? "page" : undefined}>FR</a>
+        <a href="/en/" hreflang="en" lang="en" aria-current={lang === "en" ? "page" : undefined}>EN</a>
+      </div>
+      <a class="pill-cta" href="#contact">{c.nav.contact}</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap">
+      <h1 class="h1" id="h1" aria-label={`${c.hero.before} ${c.hero.words[0]}, ${c.hero.after}`}>
+        <span>{c.hero.before}</span>
+        <span class="roll" aria-hidden="true"><SlotText client:load words={c.hero.words} /></span>
+        <span>{c.hero.after}</span>
+      </h1>
+      <p class="lede">{c.hero.lede}</p>
+      <p class="hero-links"><a href="#changelog">{c.hero.secondary}</a></p>
+      <div class="stage">
+        <AgentRun
+          client:load
+          steps={c.log.steps}
+          href={mail}
+          labels={{ title: c.log.title, example: c.log.example, status: c.log.status, cta: c.log.cta, replay: c.log.replay, doneText: c.log.done(c.log.steps.length), unit: c.log.unit }}
+        />
+      </div>
+      <div class="clients">
+        <p>{c.clients.label}</p>
+        <ul>{clients.map((n) => <li><a class="co" href={orgHref(n)} target="_blank" rel="noopener">{orgName(n)}</a></li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="services" aria-labelledby="svc-t">
+    <div class="wrap svc">
+      <div class="svc-head">
+        <h2 class="h2" id="svc-t">{c.services.title}</h2>
+        <p class="sub">{c.services.sub}</p>
+      </div>
+      <ul class="svc-list">
+        {c.services.items.map((s) => (
+          <li>
+            <h3>{s.name}</h3>
+            <p>{s.desc}</p>
+            <ul class="chips">{s.stack.map((t) => <li>{t}</li>)}</ul>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="methode" aria-labelledby="m-t">
+    <div class="wrap method">
+      <div>
+        <h2 class="h2" id="m-t">{c.method.title}</h2>
+        <p class="sub"><span class="on-wide">{c.method.sub}</span><span class="on-narrow">{c.method.subList}</span></p>
+        <ol class="steps">
+          {Object.values(c.method.nodes).map((n) => <li><b>{n.title}</b><span>{n.rows.map(([k, v]) => `${k}${lang === "fr" ? " : " : ": "}${v}`).join(" · ")}</span></li>)}
+        </ol>
+      </div>
+      <div class="flow-card">
+        <FlowCanvas
+          client:load
+          nodes={c.method.nodes as any}
+          labels={{ name: c.method.name, steps: c.method.steps, run: c.method.run, running: c.method.running, done: c.method.doneLabel }}
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="changelog" aria-labelledby="cl-t">
+    <div class="wrap">
+      <h2 class="h2" id="cl-t">{c.changelog.title}</h2>
+      <p class="sub">{c.changelog.sub}</p>
+      <ol class="log-list">
+        {recent.map((r) => (
+          <li class="rel">
+            <div class="ver"><span>v{r.v}</span>{r.current && <span class="now">{c.changelog.current}</span>}</div>
+            <div>
+              <h3><a class="co" href={orgHref(r.org)} {...(r.org === "itrel" ? {} : { target: "_blank", rel: "noopener" })}>{orgName(r.org)}</a></h3>
+              <p class="role">{r.role[lang]}{r.contract && <em>{c.changelog.contract}</em>}</p>
+            </div>
+            <div>
+              {r.notes[lang].length > 0 && <ul class="notes">{r.notes[lang].map((n) => <li>{n}</li>)}</ul>}
+              {r.tags.length > 0 && <ul class="chips">{r.tags.map((t) => <li>{t}</li>)}</ul>}
+            </div>
+          </li>
+        ))}
+      </ol>
+      <details class="older">
+        <summary><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 2l3.5 3L3 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>{c.changelog.older} · v{older[older.length - 1].v} – v{older[0].v}</summary>
+        <ol class="log-list" style="margin-top:0;border-top:0">
+          {older.map((r) => (
+            <li class="rel">
+              <div class="ver"><span>v{r.v}</span></div>
+              <div>
+                <h3><a class="co" href={orgHref(r.org)} {...(r.org === "itrel" ? {} : { target: "_blank", rel: "noopener" })}>{orgName(r.org)}</a></h3>
+                <p class="role">{r.role[lang]}{r.contract && <em>{c.changelog.contract}</em>}</p>
+              </div>
+              <div>
+                {r.notes[lang].length > 0 && <ul class="notes">{r.notes[lang].map((n) => <li>{n}</li>)}</ul>}
+                {r.tags.length > 0 && <ul class="chips">{r.tags.map((t) => <li>{t}</li>)}</ul>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </details>
+    </div>
+  </section>
+
+  <section class="sec" aria-label={`${c.proof.certs}, ${c.proof.oss}`}>
+    <div class="wrap proof">
+      <div>
+        <h3>{c.proof.certs}</h3>
+        <ul class="linkset">{certs.map((x) => <li><a href={x.href} target="_blank" rel="noopener">{x.name}<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5 3h6v6M11 3 3 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a></li>)}</ul>
+      </div>
+      <div>
+        <h3>{c.proof.oss}</h3>
+        <ul class="linkset">{repos.map((x) => <li><a href={x.href} target="_blank" rel="noopener">{x.name}<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5 3h6v6M11 3 3 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a></li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="ct-t">
+    <div class="wrap">
+      <h2 class="h2" id="ct-t">{c.contact.title}</h2>
+      <p class="sub">{c.contact.sub}</p>
+      <BlueprintCard client:load text={{
+        initials: "RT", photo: "/regis.jpg", name: "Régis Tremblay Lefrançois", role: c.contact.card.role, status: c.contact.card.status,
+        bio: c.contact.card.bio, place: c.contact.card.place, replay: c.contact.card.replay,
+        stats: [[String(certs.length), c.contact.card.certs], [String(repos.length), c.contact.card.repos]],
+      }} />
+      <GlyphButton client:visible href={mail} label={c.contact.button} />
+      <p class="contact-alt"><a href={`mailto:${EMAIL}`}>{EMAIL}</a><a href={LINKEDIN} target="_blank" rel="noopener">LinkedIn</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© {year} itrel · Régis Tremblay Lefrançois</span>
+    <span><a href={GITHUB} target="_blank" rel="noopener">GitHub</a> · {c.footer.loc}</span>
+  </div>
+</footer>
+</body>
+</html>

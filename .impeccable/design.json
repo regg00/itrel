@@ -1,0 +1,382 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T00:00:00Z",
+  "title": "Design System: itrel",
+  "extensions": {
+    "colorMeta": {
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "#0E0F12",
+        "tonalRamp": [
+          "oklch(15% 0.004 270)",
+          "oklch(25% 0.006 270)",
+          "oklch(35% 0.008 270)",
+          "oklch(48% 0.01 270)",
+          "oklch(60% 0.01 270)",
+          "oklch(72% 0.008 270)",
+          "oklch(84% 0.006 270)",
+          "oklch(95% 0.003 270)"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel",
+        "canonical": "#15171B",
+        "tonalRamp": [
+          "oklch(15% 0.004 270)",
+          "oklch(25% 0.006 270)",
+          "oklch(35% 0.008 270)",
+          "oklch(48% 0.01 270)",
+          "oklch(60% 0.01 270)",
+          "oklch(72% 0.008 270)",
+          "oklch(84% 0.006 270)",
+          "oklch(95% 0.003 270)"
+        ]
+      },
+      "well": {
+        "role": "neutral",
+        "displayName": "Well",
+        "canonical": "#1B1D22",
+        "tonalRamp": [
+          "oklch(15% 0.005 270)",
+          "oklch(25% 0.007 270)",
+          "oklch(35% 0.01 270)",
+          "oklch(48% 0.012 270)",
+          "oklch(60% 0.012 270)",
+          "oklch(72% 0.01 270)",
+          "oklch(84% 0.007 270)",
+          "oklch(95% 0.003 270)"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#26282E",
+        "tonalRamp": [
+          "oklch(15% 0.005 270)",
+          "oklch(25% 0.007 270)",
+          "oklch(35% 0.01 270)",
+          "oklch(48% 0.012 270)",
+          "oklch(60% 0.012 270)",
+          "oklch(72% 0.01 270)",
+          "oklch(84% 0.007 270)",
+          "oklch(95% 0.003 270)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#F4F4F5",
+        "tonalRamp": [
+          "oklch(15% 0.002 286)",
+          "oklch(25% 0.003 286)",
+          "oklch(35% 0.004 286)",
+          "oklch(48% 0.005 286)",
+          "oklch(60% 0.005 286)",
+          "oklch(72% 0.004 286)",
+          "oklch(84% 0.003 286)",
+          "oklch(95% 0.001 286)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#9A9CA6",
+        "tonalRamp": [
+          "oklch(15% 0.006 280)",
+          "oklch(25% 0.009 280)",
+          "oklch(35% 0.012 280)",
+          "oklch(48% 0.015 280)",
+          "oklch(60% 0.015 280)",
+          "oklch(72% 0.012 280)",
+          "oklch(84% 0.008 280)",
+          "oklch(95% 0.004 280)"
+        ]
+      },
+      "signal-orange": {
+        "role": "primary",
+        "displayName": "Signal Orange",
+        "canonical": "#FF5A1F",
+        "tonalRamp": [
+          "oklch(15% 0.08 38)",
+          "oklch(25% 0.12 38)",
+          "oklch(35% 0.16 38)",
+          "oklch(48% 0.2 38)",
+          "oklch(60% 0.2 38)",
+          "oklch(72% 0.16 38)",
+          "oklch(84% 0.11 38)",
+          "oklch(95% 0.05 38)"
+        ]
+      },
+      "signal-orange-hover": {
+        "role": "primary",
+        "displayName": "Signal Orange Hover",
+        "canonical": "#FF7442",
+        "tonalRamp": [
+          "oklch(15% 0.072 40)",
+          "oklch(25% 0.108 40)",
+          "oklch(35% 0.144 40)",
+          "oklch(48% 0.18 40)",
+          "oklch(60% 0.18 40)",
+          "oklch(72% 0.144 40)",
+          "oklch(84% 0.099 40)",
+          "oklch(95% 0.045 40)"
+        ]
+      },
+      "on-orange": {
+        "role": "primary",
+        "displayName": "On Orange",
+        "canonical": "#140802",
+        "tonalRamp": [
+          "oklch(15% 0.02 40)",
+          "oklch(25% 0.03 40)",
+          "oklch(35% 0.04 40)",
+          "oklch(48% 0.05 40)",
+          "oklch(60% 0.05 40)",
+          "oklch(72% 0.04 40)",
+          "oklch(84% 0.028 40)",
+          "oklch(95% 0.013 40)"
+        ]
+      },
+      "done-green": {
+        "role": "tertiary",
+        "displayName": "Done Green",
+        "canonical": "#22C55E",
+        "tonalRamp": [
+          "oklch(15% 0.072 150)",
+          "oklch(25% 0.108 150)",
+          "oklch(35% 0.144 150)",
+          "oklch(48% 0.18 150)",
+          "oklch(60% 0.18 150)",
+          "oklch(72% 0.144 150)",
+          "oklch(84% 0.099 150)",
+          "oklch(95% 0.045 150)"
+        ]
+      },
+      "removed-red": {
+        "role": "tertiary",
+        "displayName": "Removed Red",
+        "canonical": "#F87171",
+        "tonalRamp": [
+          "oklch(15% 0.064 22)",
+          "oklch(25% 0.096 22)",
+          "oklch(35% 0.128 22)",
+          "oklch(48% 0.16 22)",
+          "oklch(60% 0.16 22)",
+          "oklch(72% 0.128 22)",
+          "oklch(84% 0.088 22)",
+          "oklch(95% 0.04 22)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Three-line centred hero headline; contact heading at a slightly smaller clamp."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Service names and changelog organisations."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running copy, max 56ch."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Single supporting line under the hero headline."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Nav links, chips, small proof headings."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Versions, durations, counts and tags only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "stage-lift",
+        "value": "0 32px 64px -32px rgba(0,0,0,.7), 0 2px 6px rgba(0,0,0,.3)",
+        "purpose": "Hero activity log panel only."
+      },
+      {
+        "name": "held-node",
+        "value": "0 0 0 1px color-mix(in srgb, #F4F4F5 30%, transparent), 0 16px 32px -16px rgba(0,0,0,.8)",
+        "purpose": "Flow-canvas node while dragged."
+      },
+      {
+        "name": "nav-backdrop",
+        "value": "backdrop-filter: saturate(1.4) blur(12px)",
+        "purpose": "Sticky nav over graphite at 88%."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-house",
+        "value": "cubic-bezier(.22,1,.36,1)",
+        "purpose": "Every transform, reveal, fold and press."
+      },
+      {
+        "name": "color-fade",
+        "value": "160ms ease",
+        "purpose": "Hover colour, border and background changes."
+      },
+      {
+        "name": "row-arrive",
+        "value": "420ms ease-house, translateY(8px) + blur(3px) to rest",
+        "purpose": "Log rows and end line arriving."
+      },
+      {
+        "name": "fold",
+        "value": "360ms ease-house on grid-template-rows",
+        "purpose": "Log row output disclosure."
+      },
+      {
+        "name": "press",
+        "value": "scale(.97) / .96 / .92",
+        "purpose": "Primary/contact, Run, icon control press."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Animations cut to 1ms or removed; smooth scroll off."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "420px"
+      },
+      {
+        "name": "mobile",
+        "value": "720px"
+      },
+      {
+        "name": "tablet",
+        "value": "960px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one orange action, used in the activity log header.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Démarrer un mandat<span class=\"ds-arrow\" aria-hidden=\"true\">→</span></a>",
+      "css": ":host{--bg:#0E0F12;--raise:#15171B;--sunk:#1B1D22;--line:#26282E;--ink:#F4F4F5;--mut:#9A9CA6;--acc:#FF5A1F;--acc-hi:#FF7442;--on-acc:#140802;--ok:#22C55E;--font-ui:'Geist',system-ui,sans-serif;--font-mono:'Geist Mono',ui-monospace,monospace;--ease:cubic-bezier(.22,1,.36,1)} .ds-btn-primary{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:12px;background:var(--acc);color:var(--on-acc);font:600 16px/1 var(--font-ui);text-decoration:none;transition:background-color 160ms ease,transform 200ms var(--ease)} .ds-btn-primary:hover{background:var(--acc-hi)} .ds-btn-primary:active{transform:scale(.97)} .ds-btn-primary:focus-visible{outline:2px solid var(--acc);outline-offset:2px} .ds-arrow{margin-left:8px;transition:transform 200ms var(--ease)} .ds-btn-primary:hover .ds-arrow{transform:translateX(3px)}"
+    },
+    {
+      "name": "Contact Button",
+      "kind": "button",
+      "refersTo": "button-contact",
+      "description": "Large orange pill for the final email action (the live version renders a pointer-reactive glyph field).",
+      "html": "<a class=\"ds-btn-contact\" href=\"#\">Écrire à Régis</a>",
+      "css": ":host{--bg:#0E0F12;--raise:#15171B;--sunk:#1B1D22;--line:#26282E;--ink:#F4F4F5;--mut:#9A9CA6;--acc:#FF5A1F;--acc-hi:#FF7442;--on-acc:#140802;--ok:#22C55E;--font-ui:'Geist',system-ui,sans-serif;--font-mono:'Geist Mono',ui-monospace,monospace;--ease:cubic-bezier(.22,1,.36,1)} .ds-btn-contact{display:inline-grid;place-items:center;width:280px;height:64px;border-radius:999px;background:var(--acc);color:var(--on-acc);font:600 19px/1 var(--font-ui);letter-spacing:-.01em;text-decoration:none;transition:scale 260ms var(--ease),background-color 160ms ease} .ds-btn-contact:hover{background:var(--acc-hi)} .ds-btn-contact:active{scale:.97} .ds-btn-contact:focus-visible{outline:2px solid var(--ink);outline-offset:4px}"
+    },
+    {
+      "name": "Nav Pill",
+      "kind": "button",
+      "refersTo": "button-nav",
+      "description": "Secondary ink pill in the navigation.",
+      "html": "<a class=\"ds-pill\" href=\"#\">Me joindre</a>",
+      "css": ":host{--bg:#0E0F12;--raise:#15171B;--sunk:#1B1D22;--line:#26282E;--ink:#F4F4F5;--mut:#9A9CA6;--acc:#FF5A1F;--acc-hi:#FF7442;--on-acc:#140802;--ok:#22C55E;--font-ui:'Geist',system-ui,sans-serif;--font-mono:'Geist Mono',ui-monospace,monospace;--ease:cubic-bezier(.22,1,.36,1)} .ds-pill{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:var(--ink);color:var(--bg);font:600 15px/1 var(--font-ui);text-decoration:none;transition:background-color 160ms ease} .ds-pill:hover{background:#fff} .ds-pill:active{transform:scale(.97)} .ds-pill:focus-visible{outline:2px solid var(--acc);outline-offset:3px}"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Technology label under services and releases.",
+      "html": "<ul class=\"ds-chips\"><li>Terraform</li><li>Azure</li><li>Kubernetes</li></ul>",
+      "css": ":host{--bg:#0E0F12;--raise:#15171B;--sunk:#1B1D22;--line:#26282E;--ink:#F4F4F5;--mut:#9A9CA6;--acc:#FF5A1F;--acc-hi:#FF7442;--on-acc:#140802;--ok:#22C55E;--font-ui:'Geist',system-ui,sans-serif;--font-mono:'Geist Mono',ui-monospace,monospace;--ease:cubic-bezier(.22,1,.36,1)} .ds-chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0} .ds-chips li{font:400 13px/1 var(--font-ui);padding:7px 10px;border:1px solid var(--line);border-radius:8px;color:color-mix(in srgb,var(--ink) 82%,transparent);background:var(--raise)}"
+    },
+    {
+      "name": "Link Tile",
+      "kind": "card",
+      "refersTo": "link-tile",
+      "description": "Certification or repository link with external arrow.",
+      "html": "<a class=\"ds-tile\" href=\"#\">Terraform Associate<svg viewBox=\"0 0 14 14\" aria-hidden=\"true\"><path d=\"M5 3h6v6M11 3 3 11\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg></a>",
+      "css": ":host{--bg:#0E0F12;--raise:#15171B;--sunk:#1B1D22;--line:#26282E;--ink:#F4F4F5;--mut:#9A9CA6;--acc:#FF5A1F;--acc-hi:#FF7442;--on-acc:#140802;--ok:#22C55E;--font-ui:'Geist',system-ui,sans-serif;--font-mono:'Geist Mono',ui-monospace,monospace;--ease:cubic-bezier(.22,1,.36,1)} .ds-tile{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:12px;color:var(--ink);font:400 15px/1 var(--font-ui);text-decoration:none;transition:border-color 160ms ease,background-color 160ms ease} .ds-tile svg{width:14px;height:14px;color:var(--mut)} .ds-tile:hover{border-color:color-mix(in srgb,var(--ink) 40%,transparent);background:var(--raise)} .ds-tile:active{transform:scale(.98)} .ds-tile:focus-visible{outline:2px solid var(--acc);outline-offset:3px}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "button-nav",
+      "description": "Sticky translucent bar with wordmark, muted links, FR|EN toggle and nav pill.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-mark\" href=\"#\"><svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><circle cx=\"50\" cy=\"23\" r=\"13\" fill=\"#FF5A1F\"/><rect x=\"37\" y=\"43\" width=\"26\" height=\"46\" fill=\"#F4F4F5\"/></svg>itrel</a><nav class=\"ds-links\"><a href=\"#\">Services</a><a href=\"#\">Changelog</a><span class=\"ds-lang\"><a aria-current=\"page\" href=\"#\">FR</a><a href=\"#\">EN</a></span></nav></header>",
+      "css": ":host{--bg:#0E0F12;--raise:#15171B;--sunk:#1B1D22;--line:#26282E;--ink:#F4F4F5;--mut:#9A9CA6;--acc:#FF5A1F;--acc-hi:#FF7442;--on-acc:#140802;--ok:#22C55E;--font-ui:'Geist',system-ui,sans-serif;--font-mono:'Geist Mono',ui-monospace,monospace;--ease:cubic-bezier(.22,1,.36,1)} .ds-nav{display:flex;align-items:center;justify-content:space-between;height:68px;padding:0 24px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line);color:var(--ink)} .ds-mark{display:inline-flex;align-items:center;gap:8px;font:700 26px/1 var(--font-ui);letter-spacing:-.04em;color:var(--ink);text-decoration:none} .ds-mark svg{width:19px;height:19px} .ds-links{display:flex;align-items:center;gap:28px} .ds-links>a{font:400 15px/1 var(--font-ui);color:var(--mut);text-decoration:none;transition:color 160ms ease} .ds-links>a:hover{color:var(--ink)} .ds-links a:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px} .ds-lang{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden} .ds-lang a{font:500 13px/1 var(--font-mono);padding:9px 10px;color:var(--mut);text-decoration:none} .ds-lang a[aria-current=page]{background:var(--ink);color:var(--bg)}"
+    },
+    {
+      "name": "Activity Log Row",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Signature hero log panel with one completed row and the example tag.",
+      "html": "<div class=\"ds-log\"><div class=\"ds-log-head\"><b>Une semaine chez un client</b><span class=\"ds-tag\">exemple</span><span class=\"ds-status\"><i></i>Disponible</span></div><button class=\"ds-row\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 18 18\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"9\" r=\"9\" fill=\"#22C55E\"/><path d=\"M5.5 9.2l2.3 2.3 4.7-4.9\" fill=\"none\" stroke=\"#0E0F12\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><b>Systèmes</b><span class=\"ds-arg\">Test de restauration Veeam</span><span class=\"ds-badge\">3/3</span><span class=\"ds-dur\">25 min</span></button></div>",
+      "css": ":host{--bg:#0E0F12;--raise:#15171B;--sunk:#1B1D22;--line:#26282E;--ink:#F4F4F5;--mut:#9A9CA6;--acc:#FF5A1F;--acc-hi:#FF7442;--on-acc:#140802;--ok:#22C55E;--font-ui:'Geist',system-ui,sans-serif;--font-mono:'Geist Mono',ui-monospace,monospace;--ease:cubic-bezier(.22,1,.36,1)} .ds-log{background:var(--raise);border:1px solid var(--line);border-radius:20px;box-shadow:0 32px 64px -32px rgba(0,0,0,.7),0 2px 6px rgba(0,0,0,.3);overflow:hidden;color:var(--ink);font-family:var(--font-ui)} .ds-log-head{display:flex;align-items:center;gap:10px;padding:14px 22px;border-bottom:1px solid var(--line);font-size:16px} .ds-tag{font:500 12px/1 var(--font-mono);color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:5px 7px} .ds-status{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mut)} .ds-status i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 22%,transparent)} .ds-row{width:calc(100% - 24px);margin:12px;min-height:52px;display:flex;align-items:center;gap:14px;padding:0 14px;border:0;border-radius:12px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background-color 160ms ease} .ds-row:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)} .ds-row:active{background:color-mix(in srgb,var(--ink) 8%,transparent)} .ds-row:focus-visible{outline:2px solid var(--acc);outline-offset:2px} .ds-row b{width:92px;font-weight:600} .ds-arg{flex:1;color:var(--mut)} .ds-badge{font:500 13px/1 var(--font-mono);color:var(--ok)} .ds-dur{min-width:60px;text-align:right;font:400 13px/1 var(--font-mono);color:var(--mut);font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Changelog Row",
+      "kind": "custom",
+      "refersTo": "chip",
+      "description": "Release row: mono version, organisation and role, green-plus notes.",
+      "html": "<div class=\"ds-rel\"><div class=\"ds-ver\">v2025.06</div><div><h3>Vooban</h3><p>Architecte réseau et infonuagique</p></div><ul><li>Cluster Kubernetes hybride</li><li>Migrations vers Azure et AWS</li></ul></div>",
+      "css": ":host{--bg:#0E0F12;--raise:#15171B;--sunk:#1B1D22;--line:#26282E;--ink:#F4F4F5;--mut:#9A9CA6;--acc:#FF5A1F;--acc-hi:#FF7442;--on-acc:#140802;--ok:#22C55E;--font-ui:'Geist',system-ui,sans-serif;--font-mono:'Geist Mono',ui-monospace,monospace;--ease:cubic-bezier(.22,1,.36,1)} .ds-rel{display:grid;grid-template-columns:150px 1fr 1.3fr;gap:16px 40px;padding:32px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--ink);font:400 17px/1.55 var(--font-ui)} .ds-ver{font:500 15px/1 var(--font-mono);color:var(--mut);font-variant-numeric:tabular-nums} .ds-rel h3{margin:0;font:600 22px/1.2 var(--font-ui);letter-spacing:-.02em} .ds-rel p{margin:6px 0 0;color:var(--mut)} .ds-rel ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px} .ds-rel li{position:relative;padding-left:24px} .ds-rel li::before{content:'+';position:absolute;left:2px;font:500 15px/1.55 var(--font-mono);color:var(--ok)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Launch Page",
+    "overview": "itrel is one senior IT consultant, presented the way a software company presents a product: the practice is the product, the career is its changelog, and a week of client work is shown as a running activity log. The ground is graphite, content sits on raised product-UI panels edged with hairlines, and a single signal orange marks the one thing to do. Everything else is ink, muted grey and the green of finished work.\n\nThe page refuses the consultant-brochure default: no headshot hero, no service-card grid, no testimonials, no invented metrics. Proof is concrete and named (mandates in the changelog, certifications, open-source repositories). The hero log is a synthetic example and says so with an `exemple` / `example` tag in its header.\n\nMotion is product-UI motion: one exponential ease-out for everything, rows that arrive and resolve into checks, a word that rolls in the headline, a flow diagram that runs when it scrolls into view. All of it degrades to static under reduced motion.",
+    "keyCharacteristics": [
+      "Dark graphite ground with tonal panels and 1px hairlines, never cards with heavy borders.",
+      "One orange, used as a fill only on the primary action and as text only on the rolling hero word.",
+      "Geist for all prose; Geist Mono only for versions, durations, counts and tags.",
+      "Centered, tight-tracked display type; left-aligned section bodies on a two-column grid.",
+      "Product artefacts (activity log, flow canvas, changelog) carry the story instead of marketing blocks."
+    ],
+    "rules": [
+      {
+        "name": "The One Orange Rule",
+        "body": "Orange fills exactly one control per view (the primary action) and colours exactly one word of text (the rolling hero word). Secondary actions use ink (nav pill, flow-canvas Run) or hairline outlines, never orange.",
+        "section": "colors"
+      },
+      {
+        "name": "The Earned Green Rule",
+        "body": "Green means finished. It never decorates; if nothing completed, nothing is green.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono Means Data Rule",
+        "body": "Geist Mono appears only where the content is machine-like: a version, a duration, a count or a tag. Never for headings, prose or buttons.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tonal Step Rule",
+        "body": "Raise a surface by stepping graphite to panel to well and adding a hairline; reach for a shadow only for the one hero window or a held, dragged object.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep orange to the one primary action fill and the rolling hero word; thin orange strokes are for in-progress state and focus only.",
+      "**Do** use the house ease cubic-bezier(.22,1,.36,1) for every transform and reveal; colour changes use 160ms ease.",
+      "**Do** raise surfaces tonally (#0E0F12 to #15171B to #1B1D22) with a 1px #26282E hairline.",
+      "**Do** set versions, durations, counts and tags in Geist Mono with tabular numerals, and everything else in Geist.",
+      "**Do** label any synthetic or illustrative content as an example, as the hero log does.",
+      "**Do** give every animated block a reduced-motion state that shows its finished content."
+    ],
+    "donts": [
+      "**Don't** put an eyebrow or kicker line above a heading; headings stand alone.",
+      "**Don't** use gradient text.",
+      "**Don't** invent testimonials, pricing, client counts or other metrics; proof is named mandates, certifications and repositories.",
+      "**Don't** add a second orange button or orange decorative fills; secondary actions are ink pills or hairline tiles.",
+      "**Don't** use green for anything that is not completed work.",
+      "**Don't** redistribute the Bencho block source (`src/components/bencho/`): AgentRun, SlotText, FlowCanvas and GlyphButton are adapted from Pro-licensed blocks. Reuse them in this project; do not copy them into other projects, packages or public examples."
+    ]
+  }
+}
