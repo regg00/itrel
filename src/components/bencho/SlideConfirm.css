@@ -1,0 +1,43 @@
+/* Bencho "Slide to confirm" (MIT), in the itrel tokens: a sunk track with a
+   hairline, and the handle in signal orange because sending is the one
+   primary action of the ticket. */
+.sld { box-sizing: border-box; max-width: 100%; font-family: var(--font-ui); color: var(--acc); }
+
+.sld-track {
+  position: relative; width: 100%; height: 100%; box-sizing: border-box;
+  background: var(--sunk);
+  box-shadow: inset 0 0 0 1px var(--line);
+  touch-action: none; -webkit-user-select: none; user-select: none;
+}
+
+/* the ground already covered, in the handle's own colour, painted over the label so it wipes it */
+.sld-wash { position: absolute; left: 4px; top: 4px; bottom: 4px; background: var(--acc); z-index: 1; pointer-events: none; }
+
+.sld-say {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font-size: 15px; font-weight: 500; letter-spacing: -0.01em;
+  color: var(--mut); pointer-events: none; white-space: nowrap;
+}
+
+.sld-grip {
+  position: absolute; left: 4px; top: 4px; height: 48px; padding: 0; border: 0;
+  background: var(--acc); color: var(--on-acc);
+  cursor: grab; pointer-events: auto; transform-origin: 0% 50%; transition: none; z-index: 2;
+}
+.sld-grip:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+.sld-track[data-held] .sld-grip { cursor: grabbing; }
+.sld-track[data-done] .sld-grip { cursor: progress; }
+
+.sld-arrow, .sld-done {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px;
+  font-size: 15px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; pointer-events: none;
+}
+
+/* the in-progress ring from the flow canvas, in the handle's ink */
+.sld-spin {
+  width: 14px; height: 14px; border-radius: 50%; box-sizing: border-box;
+  border: 2px solid color-mix(in srgb, var(--on-acc) 25%, transparent); border-top-color: var(--on-acc);
+  animation: sld-spin 700ms linear infinite;
+}
+@keyframes sld-spin { to { rotate: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .sld-spin { animation-duration: 1400ms; } }

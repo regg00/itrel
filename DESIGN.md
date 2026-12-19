@@ -25,8 +25,8 @@ colors:
   light-ink-hover: "#26282E"
   light-muted: "#5B5D68"
   light-orange: "#E8490E"
-  light-orange-hover: "#D23F08"
-  light-on-orange: "#FFFFFF"
+  light-orange-hover: "#F2622A"
+  light-on-orange: "#140802"
   light-green: "#15803D"
   light-red: "#DC2626"
 typography:
@@ -178,7 +178,7 @@ Motion is product-UI motion: one exponential ease-out for everything, rows that 
 A near-monochrome graphite palette with one hot signal colour and one status colour.
 
 ### Primary
-- **Signal Orange** (#FF5A1F): the primary action fill ("Démarrer un mandat" in the log header, the contact glyph button) and the rolling word in the hero headline. Hover lifts to **Signal Orange Hover** (#FF7442); text on orange is **On Orange** (#140802). Also allowed as a thin stroke for in-progress state (log spinner arc, flow-canvas wires, beads and lit ports), the focus ring, text selection tint, and the dot on the "i" of the itrel wordmark.
+- **Signal Orange** (#FF5A1F): the primary action fill ("Ouvrir un billet" in the log header, the contact glyph button) and the rolling word in the hero headline. Hover lifts to **Signal Orange Hover** (#FF7442); text on orange is **On Orange** (#140802). Also allowed as a thin stroke for in-progress state (log spinner arc, flow-canvas wires, beads and lit ports), the focus ring, text selection tint, and the dot on the "i" of the itrel wordmark.
 
 ### Tertiary
 - **Done Green** (#22C55E): completed work only. Log check discs and badges, the availability dot, the `+` before changelog notes, added lines in log output.
@@ -211,8 +211,8 @@ The page follows the device setting (`prefers-color-scheme`); there is no manual
 | `--ink-hi` | #FFFFFF | #26282E | Ink pill hover |
 | `--mut` | #9A9CA6 | #5B5D68 | ≥ 6:1 on paper |
 | `--acc` | #FF5A1F | #E8490E | Deepened so the rolling word clears 3:1 on paper |
-| `--acc-hi` | #FF7442 | #D23F08 | Hover darkens on paper instead of lifting |
-| `--on-acc` | #140802 | #FFFFFF | White on the deeper orange keeps ≥ 4.5:1 |
+| `--acc-hi` | #FF7442 | #F2622A | Hover lifts in both themes, so dark text stays ≥ 4.5:1 |
+| `--on-acc` | #140802 | #140802 | Dark text on orange in both themes: 5.06:1 on #E8490E (white was 3.9:1) |
 | `--ok` | #22C55E | #15803D | Green-700 for small mono status text |
 | `--del` | #F87171 | #DC2626 | Removed log lines |
 | `--shadow-lg` / `--shadow-lift` | black, heavy | graphite at 8–22% | Only the hero log and a dragged node |
@@ -247,11 +247,11 @@ Single column of sections inside a 1240px container with fluid gutters (clamp(20
 
 - **Hero:** centred, headline, lede, one text link, then the activity log stage at max 1120px, left-aligned inside.
 - **Services:** two columns (0.85fr / 1.15fr, 72px gap) with a sticky heading (top 108px) and a hairline-divided list on the right (28px row padding).
-- **Method:** two columns (0.7fr / 1.3fr) with the flow canvas in a well frame; below 720px the canvas is replaced by a numbered step list.
+- **Method:** two columns (0.7fr / 1.3fr) with the flow canvas in a well frame; below 720px the same canvas turns portrait (see Flow canvas).
 - **Changelog:** three-column release rows (150px / 1fr / 1.3fr, 40px gap, 32px row padding), five recent rows then a disclosure for older ones.
 - **Proof:** two columns of link tiles.
 
-Breakpoints: 960px (nav links hide, grids collapse to one column), 720px (log header reflows, flow canvas swaps to steps), 420px (nav pill hides).
+Breakpoints: 960px (nav links hide, grids collapse to one column), 720px (log header reflows, flow canvas turns portrait), 420px (nav pill hides).
 
 ## Elevation & Depth
 
@@ -297,13 +297,23 @@ The hero window. Panel, 20px radius, stage-lift shadow. Header: title, `exemple`
 The middle line of the hero headline cycles through roles letter by letter, in Signal Orange, inheriting the display type. The full sentence is exposed to assistive tech through the heading's `aria-label`.
 
 ### Flow canvas
-The method diagram: draggable 176px nodes (panel, 16px radius, 1px hairline ring) joined by wires at 22% ink. Running inks the wires in orange with a travelling bead, lights the ports, and ticks each node green. Runs once when scrolled into view.
+The method diagram: draggable 176px nodes (panel, 16px radius, 1px hairline ring) joined by wires at 22% ink. Running inks the wires in orange with a travelling bead, lights the ports, and ticks each node green. Runs once when scrolled into view. Below 720px it turns portrait (304px wide): 256px nodes stack in a zigzag, ports move to the top and bottom edges, wires run downward, and the Plan-to-Support wire bows into the left gutter past Project. Dragging is off there, so a swipe on a node scrolls the page.
 
 ### Changelog row
 Mono version column (with the "current" badge on every role still running), organisation title (linked to the company site) and muted role with optional `contrat` tag, then notes prefixed by a green mono `+` and a chip row. Older releases sit behind a disclosure with a rotating chevron; current roles never fold away.
 
+### Contact ticket
+"Contacter Régis" (the glyph button) no longer opens an email: it opens a short brief in its place, a raised 20px panel headed "Nouveau billet" with a close button. "Billet" is the one noun from the hero ("Ouvrir un billet", which links to `#billet` and opens the same ticket) to the receipt.
+
+- **Fields:** four plain-language needs (multi-select: "Quelque chose est brisé", "Un projet", "Du soutien régulier", "Un mandat ou contrat") and urgency (single) as pill checkboxes and radios that fill with ink when picked; then the situation (required), email (required, checked), and name and organisation, both marked "(facultatif)".
+- **Edges:** fields and chips use `--ctl` (`color-mix(in srgb, var(--ink) 45%, var(--line))`), at least 3:1 against the panel in both themes. A focused field gets a 2px `--acc` ring; an invalid one stays `--del`, border and ring, even while focused.
+- **Sending:** Bencho's Slide to confirm (MIT), a 300px sunk track labelled "Glisser pour envoyer" with an orange handle; its accessible name is "Envoyer le billet". The fields are checked before the handle commits: if one is missing it plays Hush and goes home, with no unfurl. Otherwise the handle unfurls over the track as "Envoi en cours…" with the flow canvas's spinning ring, and folds back if the send fails. A click on the track or handle, Enter or Space on the handle, a screen reader's activation, or Enter in a one-line field all run the same commit.
+- **Errors** sit under their field in `--del` and take focus. A failed send keeps the brief and offers the email address, pre-filled with the message.
+- **Delivery:** Web3Forms (`FORM_KEY` in `Home.astro`, a public key); with no key, or if JS is off, the visitor gets a pre-filled email instead. Each send gets a four-character ref (e.g. #K7Q2) in the subject.
+- **Receipt:** the title becomes "Billet #K7Q2 reçu" and takes focus. Below it, one resolved row in the hero log's idiom (green disc and drawn tick, the ref in mono, the needs and urgency in `--mut`, "ouvert" as an `--ok` mono badge), then the promise: "Je vous réponds d'ici un jour ouvrable à {courriel}."
+
 ### Contact card (blueprint)
-A 340px profile card above the contact button: initials disc, availability pill, name, role, one-line bio, counts drawn from the certifications and open-source lists, and the city. Adapted from Bencho's Blueprint loader: the card's plan (dot grid, dashed frame with guides past the corners, a bar per line of text with an orange caret, dashed boxes in each piece's own shape, the measured size in mono) draws once when 60% of the card is on screen, then the real card wipes in over it. SSR renders the finished card; a tap redraws it. Reduced motion shows the finished card and never draws.
+A 340px profile card above the contact button: initials disc, availability pill, name, role, one-line bio, counts drawn from the certifications and open-source lists, and the city. Adapted from Bencho's Blueprint loader: the card's plan (dot grid, dashed frame with guides past the corners, a bar per line of text with an orange caret, dashed boxes in each piece's own shape, the measured size in mono) draws in about 0.9s once 60% of the card is on screen, then the real card wipes in over it in about 0.4s (about 1.4s in all). SSR renders the finished card; a tap redraws it. Reduced motion shows the finished card and never draws.
 
 ## Sound
 
@@ -313,10 +323,15 @@ Bencho's synthesised UI sounds (`src/components/bencho/sounds.ts`, Web Audio, no
 |---|---|
 | Flow card picked up / set down | Pick / Tick |
 | Flow Run pill, hero log replay | Tap |
-| Each flow step finishing during a pressed Run | Step: Check's note climbing A3, B3, C♯4, E4 |
-| All flow steps done after a pressed Run | Crest |
+| Each flow step finishing during a pressed Run | Crinkle |
+| All flow steps done after a pressed Run | Major (a swelling C major chord) |
 | Each log task closing during a pressed replay | Check |
-| "Démarrer un mandat" and the contact button (pointer down) | Plunge |
+| "Ouvrir un billet" in the hero (pointer down) | Boing |
+| "Contacter Régis" (pointer down) | Plunge |
+| Ticket topic or urgency chip picked | Glint |
+| Slide handle grabbed / committed / sent back to the start | Tick / Bloom / Hush (as in the Bencho demo) |
+| Slid or clicked with a field missing | Hush only, no Bloom |
+| Ticket delivered | Paid |
 | Contact card arriving after a tap | Settle |
 
 No toggle: every sound is a direct answer to the visitor's own action. Never add sound to hover, scroll or page load.

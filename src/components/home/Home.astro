@@ -3,7 +3,9 @@ import { copy, releases, clients, sites, certs, repos, EMAIL, LINKEDIN, GITHUB, 
 import { AgentRun } from "../bencho/AgentRun";
 import { SlotText } from "../bencho/SlotText";
 import { FlowCanvas } from "../bencho/FlowCanvas";
-import { GlyphButton } from "../bencho/GlyphButton";
+import { ContactTicket } from "../bencho/ContactTicket";
+import "../bencho/ContactTicket.css";
+import "../bencho/SlideConfirm.css";
 import { BlueprintCard } from "../bencho/BlueprintCard";
 import "../bencho/AgentRun.css";
 import "../bencho/SlotText.css";
@@ -15,6 +17,8 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const c = copy[lang];
 const mail = `mailto:${EMAIL}?subject=${encodeURIComponent(c.contact.subject)}`;
+/* Web3Forms access key (public by design): .env locally, the WEB3FORMS_KEY repo variable on deploy. Unset = the ticket opens a pre-filled email instead. */
+const FORM_KEY = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? "";
 // current roles always stay out of the folded "older" list
 const cut = Math.max(5, releases.findLastIndex((r) => r.current) + 1);
 const recent = releases.slice(0, cut);
@@ -59,7 +63,7 @@ const year = 2026;
 @media (prefers-color-scheme: light){
   :root{
     --bg:#F6F6F7;--raise:#FFFFFF;--sunk:#EEEEF0;--line:#E0E0E5;
-    --ink:#0E0F12;--mut:#5B5D68;--acc:#E8490E;--acc-hi:#D23F08;--on-acc:#FFFFFF;--ok:#15803D;--del:#DC2626;
+    --ink:#0E0F12;--mut:#5B5D68;--acc:#E8490E;--acc-hi:#F2622A;--on-acc:#140802;--ok:#15803D;--del:#DC2626;
     --ink-hi:#26282E;
     --shadow-lg:0 24px 48px -24px rgba(14,15,18,.18),0 1px 3px rgba(14,15,18,.08);
     --shadow-lift:0 16px 32px -16px rgba(14,15,18,.22);
@@ -128,13 +132,8 @@ h1,h2,h3,p,ul,ol{margin:0}
 /* method */
 .method{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:48px 64px;align-items:center}
 .flow-card{background:var(--sunk);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;justify-content:center;overflow:hidden}
-.steps{list-style:none;padding:0;margin-top:32px;display:none;counter-reset:s}
-.steps li{display:grid;grid-template-columns:32px 1fr;gap:4px 14px;padding:14px 0;border-top:1px solid var(--line)}
 .on-narrow{display:none}
 @media (max-width:720px){.on-wide{display:none}.on-narrow{display:inline}}
-.steps li::before{counter-increment:s;content:counter(s);grid-row:span 2;font:500 14px/28px var(--font-mono);color:var(--mut)}
-.steps b{font-weight:600}
-.steps span{color:var(--mut);font-size:15px}
 
 /* changelog */
 .log-list{list-style:none;padding:0;margin-top:56px;border-top:1px solid var(--line)}
@@ -182,8 +181,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   .ver{flex-direction:row;align-items:center}
 }
 @media (max-width:720px){
-  .flow-card{display:none}
-  .steps{display:block}
+  .flow-card{padding:20px 16px}
   .proof{grid-template-columns:1fr}
   .stage{margin-top:36px}
 }
@@ -224,7 +222,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
         <AgentRun
           client:load
           steps={c.log.steps}
-          href={mail}
+          href="#billet"
           labels={{ title: c.log.title, example: c.log.example, status: c.log.status, cta: c.log.cta, replay: c.log.replay, doneText: c.log.done(c.log.steps.length), unit: c.log.unit }}
         />
       </div>
@@ -258,9 +256,6 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
       <div>
         <h2 class="h2" id="m-t">{c.method.title}</h2>
         <p class="sub"><span class="on-wide">{c.method.sub}</span><span class="on-narrow">{c.method.subList}</span></p>
-        <ol class="steps">
-          {Object.values(c.method.nodes).map((n) => <li><b>{n.title}</b><span>{n.rows.map(([k, v]) => `${k}${lang === "fr" ? " : " : ": "}${v}`).join(" · ")}</span></li>)}
-        </ol>
       </div>
       <div class="flow-card">
         <FlowCanvas
@@ -334,7 +329,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
         bio: c.contact.card.bio, place: c.contact.card.place, replay: c.contact.card.replay,
         stats: [[String(certs.length), c.contact.card.certs], [String(repos.length), c.contact.card.repos]],
       }} />
-      <GlyphButton client:visible href={mail} label={c.contact.button} />
+      <ContactTicket client:visible t={{ button: c.contact.button, ...c.contact.form }} mailto={mail} email={EMAIL} subject={c.contact.subject} formKey={FORM_KEY} />
       <p class="contact-alt"><a href={`mailto:${EMAIL}`}>{EMAIL}</a><a href={LINKEDIN} target="_blank" rel="noopener">LinkedIn</a></p>
     </div>
   </section>

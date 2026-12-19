@@ -30,20 +30,20 @@
 .bpl-box > rect:first-child { fill: none; stroke: var(--bpl-line); stroke-width: 1; stroke-dasharray: 3 3; }
 
 /* the plan draws */
-.bpl[data-beat="plan"] :is(.bpl-grid, .bpl-frame) { opacity: 1; transition: opacity 220ms ease; }
-.bpl[data-beat="plan"] .bpl-frame { transition-delay: 80ms; }
+.bpl[data-beat="plan"] :is(.bpl-grid, .bpl-frame) { opacity: 1; transition: opacity 160ms ease; }
+.bpl[data-beat="plan"] .bpl-frame { transition-delay: 40ms; }
 .bpl-rule { clip-path: inset(-4px 100% -4px -4px); }
 .bpl[data-beat="plan"] .bpl-rule {
   opacity: 1; clip-path: inset(-4px -4px -4px -4px);
-  transition: clip-path 420ms var(--bpl-out), opacity 160ms; transition-delay: var(--d);
+  transition: clip-path 240ms var(--bpl-out), opacity 120ms; transition-delay: var(--d);
 }
-.bpl[data-beat="plan"] .bpl-caret { opacity: 1; transition: opacity 160ms ease; transition-delay: calc(var(--d) + 360ms); }
-.bpl[data-beat="plan"] .bpl-box { opacity: 1; transition: opacity 220ms ease; transition-delay: var(--d); }
+.bpl[data-beat="plan"] .bpl-caret { opacity: 1; transition: opacity 160ms ease; transition-delay: calc(var(--d) + 200ms); }
+.bpl[data-beat="plan"] .bpl-box { opacity: 1; transition: opacity 160ms ease; transition-delay: var(--d); }
 
 /* the card wipes in; the plan fades and softens away under it */
 .bpl[data-beat="reveal"] :is(.bpl-grid, .bpl-frame, .bpl-rule, .bpl-box, .bpl-caret) { opacity: 1; }
 .bpl[data-beat="reveal"] .bpl-rule { clip-path: inset(-4px -4px -4px -4px); }
-.bpl[data-beat="reveal"] .bpl-plan { opacity: 0; filter: blur(2px); transition: opacity 600ms ease 160ms, filter 600ms ease 160ms; }
+.bpl[data-beat="reveal"] .bpl-plan { opacity: 0; filter: blur(2px); transition: opacity 320ms ease 80ms, filter 320ms ease 80ms; }
 
 .bpl-card {
   position: relative; box-sizing: border-box; padding: 20px; border-radius: 20px;
@@ -56,7 +56,7 @@
 }
 .bpl:is([data-beat="rest"], [data-beat="plan"]) .bpl-card { opacity: 0; -webkit-mask-position: 0 100%; mask-position: 0 100%; }
 .bpl[data-beat="reveal"] .bpl-card {
-  transition: mask-position 600ms ease, -webkit-mask-position 600ms ease, opacity 600ms ease;
+  transition: mask-position 360ms ease, -webkit-mask-position 360ms ease, opacity 360ms ease;
 }
 
 /* the card */
