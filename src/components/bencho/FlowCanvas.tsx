@@ -1,12 +1,14 @@
 import { type PointerEvent as RPE, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Check, ListChecks, LifeBuoy, Phone, Play, Rocket, Search } from "lucide-react";
 import type { FlowNode } from "../../i18n/home";
-import { playCrest, playPick, playStep, playTap, playTick } from "./sounds";
+import { playCrinkle, playMajor, playPick, playTap, playTick } from "./sounds";
 
 /* Bencho "Flow canvas" (Pro licence), adapted: the five steps of an itrel
    mandate. It runs once when it scrolls into view, the Run pill replays it,
    and every step can be dragged with the wires following. The 740px canvas
-   is scaled to fit its column; the drag divides by that scale. */
+   is scaled to fit its column; the drag divides by that scale. Under 720px
+   the same diagram turns portrait: the steps stack in a zigzag, wires run
+   top to bottom, and dragging is off so a swipe scrolls the page. */
 
 type Id = "call" | "diag" | "plan" | "build" | "run";
 type Pt = { x: number; y: number };
@@ -24,6 +26,20 @@ const START: Record<Id, Pt> = {
   build: { x: 564, y: 24 },
   run: { x: 564, y: 176 },
 };
+/* portrait: wider steps, ports on the top and bottom edges, 24px in from the left */
+const WN = 304;
+const NWN = 256;
+const NH = 102;
+const GAP = 32;
+const START_N: Record<Id, Pt> = {
+  call: { x: 16, y: 0 },
+  diag: { x: 48, y: NH + GAP },
+  plan: { x: 16, y: 2 * (NH + GAP) },
+  build: { x: 48, y: 3 * (NH + GAP) },
+  run: { x: 16, y: 4 * (NH + GAP) },
+};
+const HN = TOP + 4 * (NH + GAP) + NH;
+const MQ = "(max-width: 720px)";
 const EDGES: [Id, Id][] = [["call", "diag"], ["diag", "plan"], ["plan", "build"], ["plan", "run"]];
 const ORDER: Id[] = ["call", "diag", "plan", "build", "run"];
 const ICON: Record<Id, ReactNode> = { call: <Phone />, diag: <Search />, plan: <ListChecks />, build: <Rocket />, run: <LifeBuoy /> };
@@ -31,7 +47,7 @@ const ICON: Record<Id, ReactNode> = { call: <Phone />, diag: <Search />, plan: <
 const NODE_T: Record<Id, [number, number]> = { call: [0, 520], diag: [1000, 1840], plan: [2320, 2860], build: [3340, 3980], run: [3340, 4120] };
 const EDGE_T: [number, number][] = [[520, 1000], [1840, 2320], [2860, 3340], [2860, 3340]];
 const END = 4120;
-/* steps that finish before the last one; the last one lands on END and gets Crest */
+/* steps that finish before the last one; the last one lands on END and gets Major */
 const STEP_DONE = ORDER.map((id) => NODE_T[id][1]).filter((v) => v < END);
 const HOLD = 1800;
 const FADE = 420;
@@ -39,7 +55,15 @@ const FADE = 420;
 const inOut = (u: number) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
-function wire(a: Pt, b: Pt, bend: number): [Pt, Pt, Pt, Pt] {
+function wire(a: Pt, b: Pt, bend: number, narrow = false): [Pt, Pt, Pt, Pt] {
+  if (narrow) {
+    const p0 = { x: a.x + 24, y: a.y + NH };
+    const p3 = { x: b.x + 24, y: b.y };
+    const dy = Math.max(14, (p3.y - p0.y) * (0.15 + bend / 100));
+    // a wire that skips a step bows into the left gutter, clear of the step it passes
+    const bow = p3.y - p0.y > NH ? -28 : 0;
+    return [p0, { x: p0.x + bow, y: p0.y + dy }, { x: p3.x + bow, y: p3.y - dy }, p3];
+  }
   const p0 = { x: a.x + NW, y: a.y + PORT_Y };
   const p3 = { x: b.x, y: b.y + PORT_Y };
   const dx = Math.max(18, Math.abs(p3.x - p0.x) * (0.15 + bend / 100));
@@ -58,7 +82,10 @@ export function FlowCanvas({ nodes, labels, bend = 55 }: { nodes: Record<Id, Flo
   const frame = useRef<HTMLDivElement>(null);
   const root = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
+  const [narrow, setNarrow] = useState(false);
   const [pos, setPos] = useState<Record<Id, Pt>>(START);
+  const w = narrow ? WN : W;
+  const h = narrow ? HN : H;
   const [held, setHeld] = useState<Id | null>(null);
   const [t, setT] = useState<number | null>(null);
   const run = useRef<{ raf: number; t0: number } | null>(null);
@@ -67,9 +94,17 @@ export function FlowCanvas({ nodes, labels, bend = 55 }: { nodes: Record<Id, Flo
   useLayoutEffect(() => {
     const el = frame.current;
     if (!el) return;
-    const ro = new ResizeObserver(([e]) => setScale(Math.min(1, e.contentRect.width / W)));
+    const ro = new ResizeObserver(([e]) => setScale(Math.min(1, e.contentRect.width / w)));
     ro.observe(el);
     return () => ro.disconnect();
+  }, [w]);
+
+  useLayoutEffect(() => {
+    const mq = window.matchMedia(MQ);
+    const sync = () => { setNarrow(mq.matches); setPos(mq.matches ? START_N : START); };
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
   }, []);
 
   const stop = () => { if (run.current) cancelAnimationFrame(run.current.raf); run.current = null; };
@@ -87,8 +122,8 @@ export function FlowCanvas({ nodes, labels, bend = 55 }: { nodes: Record<Id, Flo
       if (run.current !== r) return;
       const tl = now - r.t0;
       if (tl >= END + HOLD + FADE) { setT(null); run.current = null; return; }
-      while (step < STEP_DONE.length && tl >= STEP_DONE[step]) playStep(step++, 0.7);
-      if (!chimed && tl >= END) { chimed = true; playCrest(0.8); }
+      while (step < STEP_DONE.length && tl >= STEP_DONE[step]) { step++; playCrinkle(0.8); }
+      if (!chimed && tl >= END) { chimed = true; playMajor(); }
       setT(reduce && tl < END ? END : tl);
       r.raf = requestAnimationFrame(tick);
     };
@@ -118,7 +153,7 @@ export function FlowCanvas({ nodes, labels, bend = 55 }: { nodes: Record<Id, Flo
 
   const drag = useRef<{ id: Id; sx: number; sy: number; ox: number; oy: number; s: number } | null>(null);
   const onDown = (id: Id) => (e: RPE) => {
-    if (e.button !== 0) return;
+    if (e.button !== 0 || narrow) return;
     const el = root.current;
     if (!el) return;
     const s = el.getBoundingClientRect().width / el.offsetWidth || 1;
@@ -150,8 +185,8 @@ export function FlowCanvas({ nodes, labels, bend = 55 }: { nodes: Record<Id, Flo
   const label = running ? labels.running : finished && fade > 0.5 ? labels.done : labels.run;
 
   return (
-    <div className="fcv-frame" ref={frame}>
-      <div className="fcv" ref={root} data-held={held || undefined} style={{ transform: `scale(${scale})` }}>
+    <div className="fcv-frame" ref={frame} style={{ maxWidth: w, aspectRatio: `${w} / ${h}` }}>
+      <div className="fcv" ref={root} data-held={held || undefined} data-narrow={narrow || undefined} style={{ width: w, height: h, transform: `scale(${scale})` }}>
         <div className="fcv-head">
           <div className="fcv-name">
             <b>{labels.name}</b>
@@ -164,10 +199,10 @@ export function FlowCanvas({ nodes, labels, bend = 55 }: { nodes: Record<Id, Flo
             <span className="fcv-run-word" key={"w" + label}>{label}</span>
           </button>
         </div>
-        <div className="fcv-canvas">
-          <svg className="fcv-wires" width={W} height={H - TOP} viewBox={`0 0 ${W} ${H - TOP}`} aria-hidden>
+        <div className="fcv-canvas" style={{ width: w, height: h - TOP }}>
+          <svg className="fcv-wires" width={w} height={h - TOP} viewBox={`0 0 ${w} ${h - TOP}`} aria-hidden>
             {EDGES.map(([a, b], i) => {
-              const c = wire(pos[a], pos[b], bend);
+              const c = wire(pos[a], pos[b], bend, narrow);
               const p = edgeP(i);
               const d = pathOf(c);
               const bead = at(c, p);

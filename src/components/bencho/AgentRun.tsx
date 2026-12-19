@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { LogStep } from "../../i18n/home";
-import { playCheck, playPlunge, playTap } from "./sounds";
+import { playBoing, playCheck, playTap } from "./sounds";
 
 /* Bencho "Agent run" (Pro licence), adapted for the itrel hero:
    fluid width, IT work instead of code tools, durations in minutes,
@@ -103,7 +103,7 @@ export function AgentRun({ steps, labels, href }: { steps: LogStep[]; labels: La
             <path d="M7 1.6a5.4 5.4 0 1 1-5.2 6.9.9.9 0 0 1 1.73-.5A3.6 3.6 0 1 0 4.45 4.3H6a.9.9 0 0 1 0 1.8H2.2a.9.9 0 0 1-.9-.9V1.4a.9.9 0 0 1 1.8 0v1.65A5.38 5.38 0 0 1 7 1.6Z" fill="currentColor" />
           </svg>
         </button>
-        <a className="tlr-cta" href={href} onPointerDown={() => playPlunge()}>{labels.cta}<svg className="tlr-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></a>
+        <a className="tlr-cta" href={href} onPointerDown={() => playBoing()}>{labels.cta}<svg className="tlr-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></a>
       </div>
 
       <div className="tlr-log">

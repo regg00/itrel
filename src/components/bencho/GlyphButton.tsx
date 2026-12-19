@@ -15,7 +15,7 @@ const hash = (a: number, b: number, c: number) => {
   return s - Math.floor(s);
 };
 
-export function GlyphButton({ href, label, width = 280, height = 64 }: { href: string; label: string; width?: number; height?: number }) {
+export function GlyphButton({ href, label, width = 280, height = 64, onClick }: { href: string; label: string; width?: number; height?: number; onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void }) {
   const btn = useRef<HTMLAnchorElement>(null);
   const cvs = useRef<HTMLCanvasElement>(null);
   const text = useRef<HTMLSpanElement>(null);
@@ -111,6 +111,7 @@ export function GlyphButton({ href, label, width = 280, height = 64 }: { href: s
         className="gly-btn"
         style={{ width, height }}
         aria-label={label}
+        onClick={onClick}
         onPointerEnter={(e) => { const s = st.current; const l = local(e); s.px = l.x; s.py = l.y; if (!s.over) s.scr = performance.now(); s.over = true; btn.current!.dataset.over = ""; }}
         onPointerMove={(e) => { const l = local(e); st.current.px = l.x; st.current.py = l.y; }}
         onPointerLeave={() => { st.current.over = false; delete btn.current!.dataset.over; }}

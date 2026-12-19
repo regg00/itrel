@@ -1,0 +1,84 @@
+/* The contact ticket: a raised product panel that replaces the glyph button
+   in place. Tokens come from the page, so it follows light and dark. */
+.tkt-opener { display: flex; justify-content: center; scroll-margin-top: 96px; }
+
+.tkt {
+  --tkt-out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* control edges: at least 3:1 against the panel and the field fill, in both themes */
+  --ctl: color-mix(in srgb, var(--ink) 45%, var(--line));
+  width: min(560px, 100%);
+  margin: 0 auto;
+  scroll-margin-top: 96px;
+  text-align: left;
+  background: var(--raise);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow-lg);
+  animation: tkt-in 420ms var(--tkt-out) both;
+}
+@keyframes tkt-in { from { opacity: 0; transform: translateY(12px) scale(0.985); filter: blur(4px); } }
+
+.tkt-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 14px 14px 22px; border-bottom: 1px solid var(--line); }
+.tkt-title { font: 600 16px/1.2 var(--font-ui); color: var(--ink); }
+/* focused by script so the receipt is read out; it is not a control, so no ring */
+.tkt .tkt-title:focus { outline: none; box-shadow: none; }
+.tkt-x { display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 10px; background: transparent; color: var(--mut); cursor: pointer; transition: background 160ms, color 160ms; }
+.tkt-x:hover { background: var(--sunk); color: var(--ink); }
+
+.tkt-form { display: grid; gap: 20px; padding: 22px; }
+.tkt-form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.tkt-form legend, .tkt-field > span { display: block; margin-bottom: 10px; font: 500 14px/1.3 var(--font-ui); color: var(--ink); }
+
+.tkt-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.tkt-chip { position: relative; cursor: pointer; }
+.tkt-chip input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.tkt-chip span { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border: 1px solid var(--ctl); border-radius: 999px; font: 500 14px/1 var(--font-ui); color: var(--mut); transition: border-color 160ms, color 160ms, background 160ms; }
+.tkt-chip:hover span { color: var(--ink); }
+.tkt-chip input:checked + span { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+.tkt-chip input:focus-visible + span { outline: 2px solid var(--acc); outline-offset: 2px; }
+
+.tkt-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.tkt-field { display: block; }
+.tkt-field textarea, .tkt-field input {
+  display: block; width: 100%; box-sizing: border-box;
+  padding: 12px 14px; border: 1px solid var(--ctl); border-radius: 12px;
+  background: var(--sunk); color: var(--ink); caret-color: var(--acc);
+  font: 400 16px/1.45 var(--font-ui);
+  transition: border-color 160ms, box-shadow 160ms;
+}
+.tkt-field textarea { resize: vertical; min-height: 96px; }
+.tkt-field textarea::placeholder, .tkt-field input::placeholder { color: var(--mut); }
+.tkt-field textarea:hover, .tkt-field input:hover { border-color: color-mix(in srgb, var(--ink) 65%, var(--line)); }
+.tkt-field textarea:focus, .tkt-field input:focus { outline: none; border-color: var(--acc); box-shadow: 0 0 0 2px var(--acc); }
+/* listed after :focus with the same weight, so an invalid field stays red while it has focus */
+.tkt-field textarea[aria-invalid="true"], .tkt-field input[aria-invalid="true"] { border-color: var(--del); }
+.tkt-field textarea[aria-invalid="true"]:focus, .tkt-field input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--del); }
+
+.tkt-err { display: block; margin: 8px 0 0; font: 400 14px/1.4 var(--font-ui); font-style: normal; color: var(--del); }
+.tkt-err a { color: inherit; }
+.tkt-hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
+
+/* the receipt: one resolved row in the hero log's idiom, then the promise */
+.tkt-sent { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 22px 22px 26px; }
+.tkt-sent p { margin: 0; font: 400 16px/1.5 var(--font-ui); color: var(--ink); }
+.tkt-rcpt { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 16px; border-radius: 12px; background: var(--sunk); font-family: var(--font-ui); }
+.tkt-glyph { flex: none; overflow: visible; }
+.tkt-disc { fill: var(--ok); transform-origin: 9px 9px; animation: tkt-pop 360ms var(--tkt-out) 120ms both; }
+.tkt-tick { fill: none; stroke: var(--bg); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: tkt-tick 260ms var(--tkt-out) 330ms forwards; }
+.tkt-ref { flex: none; font: 600 16px/1 var(--font-mono); color: var(--ink); }
+.tkt-arg { flex: 1; min-width: 0; font-size: 16px; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tkt-badge { flex: none; font: 500 13px/1 var(--font-mono); color: var(--ok); }
+@keyframes tkt-pop { from { transform: scale(0); } }
+@keyframes tkt-tick { to { stroke-dashoffset: 0; } }
+
+@media (max-width: 560px) {
+  .tkt-row { grid-template-columns: 1fr; }
+  .tkt-form { padding: 18px; }
+  .tkt-rcpt { padding: 12px 14px; }
+  .tkt-arg { white-space: normal; line-height: 1.35; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tkt { animation: none; }
+  .tkt-disc { animation: none; }
+  .tkt-tick { animation: none; stroke-dashoffset: 0; }
+}

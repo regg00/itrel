@@ -7,8 +7,8 @@ import { playSettle } from "./sounds";
    card will. SSR renders the finished card; on hydration it hides, then draws
    once when the card is on screen. A tap replays it, with a sound. */
 
-const DRAW = 1800;
-const WIPE = 800;
+const DRAW = 900;
+const WIPE = 420;
 const G = 12;
 
 type Rule = { x: number; y: number; w: number; h: number; i: number };
@@ -124,13 +124,13 @@ export function BlueprintCard({ text }: { text: CardText }) {
             <text x={plan.w / 2} y={plan.h + 18} textAnchor="middle" className="bpl-label">{`${Math.round(plan.w)} × ${Math.round(plan.h)}`}</text>
           </g>
           {plan.rules.map((r) => (
-            <g key={`r${r.i}`} className="bpl-rule" style={{ "--d": `${200 + r.i * per}ms` } as CSSProperties}>
+            <g key={`r${r.i}`} className="bpl-rule" style={{ "--d": `${100 + r.i * per}ms` } as CSSProperties}>
               <rect x={r.x} y={r.y - r.h / 2} width={r.w} height={r.h} rx={r.h / 2} />
               <rect className="bpl-caret" x={r.x + r.w + 4} y={r.y - r.h / 2 - 2} width="2" height={r.h + 4} rx="1" />
             </g>
           ))}
           {plan.boxes.map((b) => (
-            <g key={`b${b.i}`} className="bpl-box" style={{ "--d": `${200 + b.i * per}ms` } as CSSProperties}>
+            <g key={`b${b.i}`} className="bpl-box" style={{ "--d": `${100 + b.i * per}ms` } as CSSProperties}>
               <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={b.r} />
             </g>
           ))}

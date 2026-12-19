@@ -66,6 +66,11 @@
 .fcv-port[data-side="in"] { left: -4px; }
 .fcv-port[data-side="out"] { right: -4px; }
 .fcv-node[data-id="call"] .fcv-port[data-side="in"], .fcv-node[data-id="build"] .fcv-port[data-side="out"], .fcv-node[data-id="run"] .fcv-port[data-side="out"] { display: none; }
+/* portrait: wide steps, ports on the top and bottom edges, no drag so touch scrolls */
+.fcv[data-narrow] .fcv-node { width: 256px; cursor: default; touch-action: auto; }
+.fcv[data-narrow] .fcv-port { left: 20px; right: auto; }
+.fcv[data-narrow] .fcv-port[data-side="in"] { top: -4px; }
+.fcv[data-narrow] .fcv-port[data-side="out"] { top: auto; bottom: -4px; }
 .fcv-port[data-lit] { background: var(--acc); box-shadow: 0 0 0 1.5px var(--acc); }
 @media (prefers-reduced-motion: reduce) {
   .fcv-run-mark, .fcv-run-word, .fcv-tick { animation: none; }
